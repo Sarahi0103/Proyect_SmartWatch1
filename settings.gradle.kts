@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Proyecto2"
 include(":app")
- 
+include(":celular")
