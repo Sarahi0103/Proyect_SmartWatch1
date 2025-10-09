@@ -7,7 +7,7 @@ import android.hardware.SensorManager
 import android.os.Bundle
 import android.content.Context
 import android.util.Log
-import android.widget.TextView // Importación esencial para el TextView
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import com.example.proyecto2.R
 
@@ -40,6 +40,8 @@ class OtraVentana : ComponentActivity(), SensorEventListener {
 
         startSensor()
     }
+
+    private fun sendMessage
 
     private fun startSensor() {
         // No se requiere comprobación de permisos para el Acelerómetro

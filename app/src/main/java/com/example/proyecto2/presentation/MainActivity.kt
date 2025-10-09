@@ -47,6 +47,8 @@ class MainActivity : ComponentActivity() {
 }
 
 
+
+
 @Composable
 fun WearApp(greetingName: String) {
     Proyecto2Theme {
