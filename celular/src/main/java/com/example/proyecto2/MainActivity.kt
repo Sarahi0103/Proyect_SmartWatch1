@@ -101,17 +101,18 @@ CapabilityClient.OnCapabilityChangedListener
                 e.printStackTrace()
             }
         }
+
     }
 
     override fun onDataChanged(p0: DataEventBuffer) {
     }
 
     override fun onMessageReceived(ME: MessageEvent) {
-    Log.d("onMessageReceived",ME.toString())
-        Log.d("onMessageReceived","ID del nodo: ${ME.sourceNodeId}")
-        Log.d("onMessageReceived",{ME.path})
-        val message=String(ME.data, StandardCharsets.UTF_8)
         Log.d("onMessageReceived",ME.toString())
+        Log.d("onMessageReceived","ID del nodo: ${ME.sourceNodeId}")
+        Log.d("onMessageReceived", "Payload: ${ME.path}")
+        val message=String(ME.data, StandardCharsets.UTF_8)
+        Log.d("onMessageReceived","Mensaje: ${message}")
 
     }
 

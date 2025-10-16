@@ -10,6 +10,7 @@ import android.util.Log
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import com.example.proyecto2.R
+import com.google.android.gms.wearable.Wearable
 
 class OtraVentana : ComponentActivity(), SensorEventListener {
 
@@ -17,7 +18,6 @@ class OtraVentana : ComponentActivity(), SensorEventListener {
     private lateinit var sensorManager: SensorManager
     private var sensor:Sensor?=null
 
-    // **Sensor elegido: Acelerómetro**
     private var sensorType = Sensor.TYPE_ACCELEROMETER
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,7 +41,16 @@ class OtraVentana : ComponentActivity(), SensorEventListener {
         startSensor()
     }
 
-    private fun sendMessage
+    private fun sendMessage(){
+        val sendMessageResult = Wearable.getMessageClient(activityContext!!)
+            .sendMessage(nodeID, PAYLOAD_PATH, "hola mundo".toByteArray())
+            .addOnSuccessListener {
+                Log.d("sendMessage", "Mensaje enviado correctamente")
+            }
+            .addOnFailureListener { exception ->
+                Log.d("sendMessage", "Error al enviar mensaje: ${e.message}")
+            }
+    }
 
     private fun startSensor() {
         // No se requiere comprobación de permisos para el Acelerómetro
